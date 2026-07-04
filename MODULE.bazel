@@ -1,0 +1,26 @@
+module(
+    name = "alien_worker",
+    version = "0.0.1",
+)
+
+bazel_dep(name = "apple_support", version = "2.6.1", repo_name = "build_bazel_apple_support")
+bazel_dep(name = "platforms", version = "1.0.0")
+bazel_dep(name = "googletest", version = "1.17.0.bcr.2")
+bazel_dep(name = "pugixml", version = "1.15")
+bazel_dep(name = "rules_cc", version = "0.2.16")
+bazel_dep(name = "rules_foreign_cc", version = "0.15.1")
+bazel_dep(name = "rules_shell", version = "0.6.1")
+
+http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
+http_archive(
+    name = "gmp_src",
+    build_file_content = "filegroup(name = \"all\", srcs = glob([\"**\"]), visibility = [\"//visibility:public\"])",
+    sha256 = "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898",
+    strip_prefix = "gmp-6.3.0",
+    urls = [
+        "https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz",
+        "https://mirrors.kernel.org/gnu/gmp/gmp-6.3.0.tar.xz",
+        "https://gmplib.org/download/gmp/gmp-6.3.0.tar.xz",
+    ],
+)

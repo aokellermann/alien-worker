@@ -1,0 +1,4 @@
+bazel-*
+.claude
+.vscode
+.DS_Store

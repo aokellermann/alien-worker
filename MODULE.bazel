@@ -11,6 +11,12 @@ bazel_dep(name = "rules_cc", version = "0.2.16")
 bazel_dep(name = "rules_foreign_cc", version = "0.15.1")
 bazel_dep(name = "rules_shell", version = "0.6.1")
 
+# Use the system-installed pkg-config instead of bootstrapping the one bundled
+# with rules_foreign_cc. That bundled copy ships an ancient glib whose
+# goption.c uses `bool` as an identifier, which fails to compile under GCC 16
+# (C23 default, where `bool` is a reserved keyword).
+register_toolchains("@rules_foreign_cc//toolchains:preinstalled_pkgconfig_toolchain")
+
 http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
 http_archive(

@@ -1,4 +1,16 @@
 # .bazelrc
 common --enable_bzlmod
 build --cxxopt='-std=c++20'
+# GCC 16 defaults to C23, where an empty parameter list means (void) and `bool`
+# is a keyword. GMP 6.3.0's configure probe and sources predate C23, so pin C to
+# gnu17 for all C compilation (including rules_foreign_cc builds).
+build --conlyopt='-std=gnu17'
+# GCC 14 promoted several C-only warnings to errors by default
+# (incompatible-pointer-types, int-conversion, implicit-function-declaration,
+# implicit-int). The pre-C23 C sources here were written under an older GCC;
+# downgrade these back to warnings so they build as they did originally.
+build --conlyopt='-Wno-error=incompatible-pointer-types'
+build --conlyopt='-Wno-error=int-conversion'
+build --conlyopt='-Wno-error=implicit-function-declaration'
+build --conlyopt='-Wno-error=implicit-int'
 test --test_output=all
